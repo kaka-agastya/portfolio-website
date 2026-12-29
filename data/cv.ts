@@ -133,7 +133,7 @@ export const experience = [
     tags: ["Next.js", "Tailwind CSS", "Admin Dashboard", "Leadership"],
   },
   {
-    role: "Senior Frontend Developer",
+    role: "Manager Frontend Developer",
     org: "Future Energy Summit 2026",
     period: "Oct 2025 - Jun 2026",
     category: "Committee",
