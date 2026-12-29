@@ -70,7 +70,6 @@ export default function Contact() {
 
         <footer className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t-2 border-line pt-6 font-mono text-xs text-fg-muted">
           <p>© {new Date().getFullYear()} {profile.name}</p>
-          <p>Built with Next.js & GSAP</p>
           <a href="#" className="link-line text-fg">Back to top ↑</a>
         </footer>
       </div>
