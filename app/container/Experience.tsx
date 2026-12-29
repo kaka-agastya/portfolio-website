@@ -7,9 +7,9 @@ import { experience } from "@/data/cv";
 
 const CATEGORY: Record<string, string> = {
   Experience: "bg-sun",
-  Organizational: "bg-mint",
-  Committee: "bg-rose",
-  Volunteering: "bg-cobalt text-paper",
+  Organizational: "bg-cobalt text-paper",
+  Committee: "bg-paper",
+  Volunteering: "bg-line text-paper",
 };
 
 export default function Experience() {
@@ -35,7 +35,7 @@ export default function Experience() {
             className="lift rounded-2xl border-2 border-line bg-paper shadow-brutal"
             buttonClassName="px-5 py-5 sm:px-7 lg:py-6"
             summary={
-              <span className="grid flex-1 gap-2 lg:grid-cols-[3rem_minmax(0,1.5fr)_minmax(0,1fr)_auto] lg:items-center lg:gap-6">
+              <span className="grid flex-1 gap-2 lg:grid-cols-[3rem_minmax(0,1.3fr)_minmax(0,1fr)_17rem] lg:items-center lg:gap-6">
                 <span className="font-mono text-sm text-fg-muted">{String(i + 1).padStart(2, "0")}</span>
                 <span className="font-display text-xl font-semibold tracking-tight lg:text-2xl">{job.role}</span>
                 <span className="text-sm text-fg-muted">{job.org}</span>
@@ -48,9 +48,8 @@ export default function Experience() {
               </span>
             }
           >
-            <div className="grid gap-6 border-t-2 border-dashed border-line/30 px-5 pt-5 pb-7 sm:px-7 lg:grid-cols-[3rem_minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-6">
-              <span className="hidden lg:block" />
-              <ul className="space-y-3">
+            <div className="grid gap-6 border-t-2 border-dashed border-line/30 px-5 pt-5 pb-7 sm:px-7 lg:pl-25">
+              <ul className="grid gap-x-10 gap-y-4 lg:grid-cols-2">
                 {job.points.map((p, j) => (
                   <li key={j} className="relative pl-6 text-sm leading-relaxed text-fg-muted">
                     <span className="absolute top-[0.2em] left-0 text-cobalt" aria-hidden="true">✦</span>
@@ -58,7 +57,7 @@ export default function Experience() {
                   </li>
                 ))}
               </ul>
-              <div className="flex flex-wrap content-start gap-2">
+              <div className="flex flex-wrap gap-2">
                 {job.tags.map((t) => (
                   <span key={t} className="rounded-lg border-2 border-line bg-bg-soft px-2.5 py-1 font-mono text-[11px]">
                     {t}

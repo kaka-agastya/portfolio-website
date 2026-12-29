@@ -3,8 +3,9 @@ import Reveal from "@/components/Reveal";
 import Floaty from "@/components/characters/Floaty";
 import { StarBuddy } from "@/components/characters/Stickers";
 import { education, awards } from "@/data/cv";
+import { Award } from "lucide-react";
 
-const MEDALS = ["bg-sun", "bg-rose", "bg-mint"];
+const MEDALS = ["bg-sun", "bg-cobalt text-paper"];
 
 export default function Education() {
   return (
@@ -12,7 +13,7 @@ export default function Education() {
       id="education"
       index="03"
       label="Education"
-      color="mint"
+      color="sun"
       title="Learning, then teaching back."
       intro="Information Systems at ITS, alongside scholarships and competitions that pushed the work beyond the classroom."
     >
@@ -20,7 +21,7 @@ export default function Education() {
         <Reveal stagger={0.08} className="flex flex-col gap-6">
           {education.map((e, i) => (
             <div key={i} className="lift flex flex-col gap-4 rounded-2xl border-2 border-line bg-paper p-6 shadow-brutal sm:p-8">
-              <p className="self-start rounded-full border-2 border-line bg-mint px-3 py-0.5 font-mono text-xs font-medium">{e.period}</p>
+              <p className="self-start rounded-full border-2 border-line bg-cobalt text-paper px-3 py-0.5 font-mono text-xs font-medium">{e.period}</p>
               <h3 className="font-display text-2xl font-semibold tracking-tight lg:text-3xl">{e.school}</h3>
               <p className="text-sm text-fg-muted">{e.program}</p>
               <div className="flex flex-wrap gap-2">
@@ -35,18 +36,18 @@ export default function Education() {
         </Reveal>
 
         <Reveal className="relative">
-          <div className="h-full rounded-2xl border-2 border-line bg-paper p-6 shadow-brutal sm:p-8">
+          <div className="flex h-full flex-col rounded-2xl border-2 border-line bg-paper p-6 shadow-brutal sm:p-8">
             <p className="mb-6 font-mono text-xs font-medium uppercase tracking-wider text-fg-muted">Awards & Honors</p>
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-1 flex-col gap-4">
               {awards.map((a, i) => (
-                <div key={i} className="flex items-start gap-4 rounded-xl border-2 border-line bg-bg-soft p-4">
+                <div key={i} className="flex flex-1 items-center gap-4 rounded-xl border-2 border-line bg-bg-soft p-4 sm:gap-5 sm:px-6">
                   <span
-                    className={`flex size-10 shrink-0 items-center justify-center rounded-full border-2 border-line font-display text-sm font-semibold ${MEDALS[i % MEDALS.length]}`}
+                    className={`flex size-12 shrink-0 items-center justify-center rounded-full border-2 border-line ${MEDALS[i % MEDALS.length]}`}
                   >
-                    {i + 1}
+                    <Award size={22} aria-hidden="true" />
                   </span>
                   <div>
-                    <p className="font-medium">{a.title}</p>
+                    <p className="font-medium sm:text-lg sm:leading-snug">{a.title}</p>
                     <p className="mt-1 text-sm text-fg-muted">{a.org}</p>
                   </div>
                 </div>
