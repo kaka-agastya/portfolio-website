@@ -5,7 +5,7 @@ import Floaty from "@/components/characters/Floaty";
 import { BoltBuddy, PixelHeart } from "@/components/characters/Stickers";
 import { highlights } from "@/data/cv";
 
-const CARDS = ["bg-sun rotate-[-1.5deg]", "bg-rose rotate-[1deg]", "bg-mint rotate-[-1deg]", "bg-paper rotate-[1.5deg]"];
+const CARDS = ["bg-sun rotate-[-1.5deg]", "bg-paper rotate-[1deg]", "bg-sun rotate-[-1deg]", "bg-paper rotate-[1.5deg]"];
 
 export default function Highlights() {
   return (
@@ -22,24 +22,25 @@ export default function Highlights() {
           </SplitHeading>
           <Reveal>
             <p className="max-w-xl text-base leading-relaxed text-fg-muted lg:text-lg">
-              Fast pages, fewer manual hours and steady grades. A few numbers from recent work and study.
+              Numbers from recent projects, campus teams and my degree at ITS.
             </p>
           </Reveal>
         </div>
 
-        <Reveal stagger={0.08} className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <Reveal stagger={0.08} className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
           {highlights.map((h, i) => (
             <div
               key={h.label}
-              className={`lift flex min-h-56 flex-col justify-between gap-8 rounded-2xl border-2 border-line p-6 text-line shadow-brutal ${CARDS[i % CARDS.length]}`}
+              className={`lift rounded-2xl border-2 border-line p-6 text-line shadow-brutal ${CARDS[i % CARDS.length]}`}
             >
-              <p className="font-mono text-xs font-medium uppercase tracking-wider">{h.label}</p>
-              <div>
-                <p className="font-display text-6xl font-semibold tracking-tight tabular-nums">
-                  <CountUp value={h.value} decimals={h.decimals} prefix={h.prefix} suffix={h.suffix} />
-                </p>
-                <p className="mt-3 text-sm opacity-75">{h.note}</p>
-              </div>
+              <p className="flex items-baseline gap-1.5 font-display font-semibold tracking-tight">
+                <span className="text-7xl leading-none tabular-nums sm:text-8xl xl:text-7xl">
+                  <CountUp value={h.value} decimals={h.decimals} prefix={h.prefix} />
+                </span>
+                <span className="text-2xl">{h.unit}</span>
+              </p>
+              <p className="mt-5 font-display text-xl font-semibold leading-tight tracking-tight">{h.label}</p>
+              <p className="mt-1.5 text-sm leading-relaxed opacity-80">{h.note}</p>
             </div>
           ))}
         </Reveal>
@@ -49,7 +50,7 @@ export default function Highlights() {
         <BoltBuddy />
       </Floaty>
       <Floaty className="absolute bottom-6 left-4 w-14 lg:left-10 lg:w-16" rotate={-10} speed={0.8}>
-        <PixelHeart />
+        <PixelHeart className="text-sun" />
       </Floaty>
     </section>
   );
