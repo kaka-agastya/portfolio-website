@@ -2,7 +2,7 @@
 import { useRef } from "react";
 import { gsap, useGSAP, onIntroDone, prefersReducedMotion } from "@/lib/gsap";
 
-type Fill = "sun" | "rose" | "mint" | "cobalt" | "paper";
+type Fill = "sun" | "cobalt" | "paper";
 
 export type MascotProps = {
   pose?: "wave" | "mail";
@@ -17,16 +17,12 @@ export type MascotProps = {
 
 const FILL: Record<Fill, string> = {
   sun: "fill-sun",
-  rose: "fill-rose",
-  mint: "fill-mint",
   cobalt: "fill-cobalt",
   paper: "fill-paper",
 };
 
 const STROKE: Record<Fill, string> = {
   sun: "stroke-sun",
-  rose: "stroke-rose",
-  mint: "stroke-mint",
   cobalt: "stroke-cobalt",
   paper: "stroke-paper",
 };
@@ -167,28 +163,28 @@ export default function Mascot({
           <path d="M62 56 h18 M62 64 h8" className="stroke-paper" strokeWidth={3} strokeLinecap="round" opacity={0.35} />
 
           <g data-eyes>
-            <rect data-eye x={80} y={66} width={13} height={18} rx={2} className="fill-mint" />
+            <rect data-eye x={80} y={66} width={13} height={18} rx={2} className="fill-sun" />
             {expression === "wink" ? (
-              <path d="M126 76 h14" className="stroke-mint" strokeWidth={5} strokeLinecap="round" />
+              <path d="M126 76 h14" className="stroke-sun" strokeWidth={5} strokeLinecap="round" />
             ) : (
-              <rect data-eye x={127} y={66} width={13} height={18} rx={2} className="fill-mint" />
+              <rect data-eye x={127} y={66} width={13} height={18} rx={2} className="fill-sun" />
             )}
-            <path d="M96 98 q14 11 28 0" fill="none" className="stroke-mint" strokeWidth={4.5} strokeLinecap="round" />
-            <rect x={70} y={92} width={10} height={5} rx={2.5} className="fill-rose" opacity={0.85} />
-            <rect x={140} y={92} width={10} height={5} rx={2.5} className="fill-rose" opacity={0.85} />
+            <path d="M96 98 q14 11 28 0" fill="none" className="stroke-sun" strokeWidth={4.5} strokeLinecap="round" />
+            <rect x={70} y={92} width={10} height={5} rx={2.5} className="fill-cobalt" opacity={0.85} />
+            <rect x={140} y={92} width={10} height={5} rx={2.5} className="fill-cobalt" opacity={0.85} />
           </g>
 
           {accessory === "headphones" && (
             <>
-              <rect x={24} y={64} width={22} height={40} rx={9} className="fill-rose" {...line} strokeWidth={4} />
-              <rect x={174} y={64} width={22} height={40} rx={9} className="fill-rose" {...line} strokeWidth={4} />
+              <rect x={24} y={64} width={22} height={40} rx={9} className="fill-paper" {...line} strokeWidth={4} />
+              <rect x={174} y={64} width={22} height={40} rx={9} className="fill-paper" {...line} strokeWidth={4} />
             </>
           )}
           {accessory === "cap" && (
             <g>
               {/* Brim pokes out to the side; the crown covers its base */}
-              <path d="M150 32 Q194 24 210 40 Q192 50 150 44 Z" className="fill-rose" {...line} strokeWidth={4} />
-              <path d="M38 44 Q38 10 110 10 Q182 10 182 44 Z" className="fill-rose" {...line} strokeWidth={4} />
+              <path d="M150 32 Q194 24 210 40 Q192 50 150 44 Z" className="fill-cobalt" {...line} strokeWidth={4} />
+              <path d="M38 44 Q38 10 110 10 Q182 10 182 44 Z" className="fill-cobalt" {...line} strokeWidth={4} />
               <path d="M110 12 V42 M76 18 Q70 30 72 42 M144 18 Q150 30 148 42" fill="none" {...line} strokeWidth={2.5} opacity={0.45} />
               <circle cx={110} cy={10} r={5.5} className="fill-line" />
             </g>

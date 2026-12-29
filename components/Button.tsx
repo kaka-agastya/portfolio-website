@@ -8,8 +8,8 @@ type Props = {
 
 const VARIANTS = {
   primary: "bg-line text-paper hover:bg-sun hover:text-line",
-  accent: "bg-sun text-line hover:bg-rose",
-  outline: "bg-paper text-line hover:bg-mint",
+  accent: "bg-sun text-line hover:bg-paper",
+  outline: "bg-paper text-line hover:bg-sun",
 };
 
 // Chunky outlined button that lifts toward its shadow on hover and presses flat on click.

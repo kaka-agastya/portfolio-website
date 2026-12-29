@@ -6,9 +6,9 @@ import { profile } from "@/data/cv";
 
 const sections = [
   { id: "experience", label: "Experience", color: "bg-sun", hover: "hover:bg-sun" },
-  { id: "projects", label: "Projects", color: "bg-rose", hover: "hover:bg-rose" },
-  { id: "education", label: "Education", color: "bg-mint", hover: "hover:bg-mint" },
-  { id: "skills", label: "Skills", color: "bg-sun", hover: "hover:bg-sun" },
+  { id: "projects", label: "Projects", color: "bg-cobalt text-paper", hover: "hover:bg-cobalt hover:text-paper" },
+  { id: "education", label: "Education", color: "bg-sun", hover: "hover:bg-sun" },
+  { id: "skills", label: "Skills", color: "bg-cobalt text-paper", hover: "hover:bg-cobalt hover:text-paper" },
 ];
 
 function GithubIcon({ size = 18 }: { size?: number }) {
@@ -100,7 +100,7 @@ export default function Nav() {
             href={profile.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex size-11 items-center justify-center rounded-xl border-2 border-line bg-paper transition-[transform,box-shadow,background-color] duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-mint hover:shadow-brutal-sm"
+            className="flex size-11 items-center justify-center rounded-xl border-2 border-line bg-paper transition-[transform,box-shadow,background-color] duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-sun hover:shadow-brutal-sm"
           >
             <GithubIcon />
             <span className="sr-only">GitHub (opens in a new tab)</span>
@@ -129,7 +129,7 @@ export default function Nav() {
         className="fixed inset-x-3 top-[5.5rem] bottom-3 hidden flex-col justify-between gap-6 rounded-2xl border-2 border-line bg-paper p-4 shadow-brutal sm:inset-x-5 lg:hidden"
       >
         <nav aria-label="Mobile navigation" className="flex flex-col gap-3">
-          {[...sections, { id: "contact", label: "Contact", color: "bg-mint" }].map((s, i) => (
+          {[...sections, { id: "contact", label: "Contact", color: "bg-sun" }].map((s, i) => (
             <a
               key={s.id}
               href={`#${s.id}`}

@@ -2,9 +2,8 @@ import SplitHeading from "./SplitHeading";
 import Reveal from "./Reveal";
 
 const BADGE = {
-  sun: "bg-sun",
-  rose: "bg-rose",
-  mint: "bg-mint",
+  sun: "bg-sun text-line",
+  cobalt: "bg-cobalt text-paper",
 };
 
 export default function Section({
@@ -35,7 +34,7 @@ export default function Section({
         <div className="relative mb-12 grid gap-6 lg:mb-16 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:gap-16">
           <div>
             <p
-              className={`mb-6 inline-flex -rotate-2 items-center gap-2 rounded-full border-2 border-line px-4 py-1.5 font-mono text-xs font-medium uppercase tracking-wider text-line shadow-brutal-sm ${BADGE[color]}`}
+              className={`mb-6 inline-flex -rotate-2 items-center gap-2 rounded-full border-2 border-line px-4 py-1.5 font-mono text-xs font-medium uppercase tracking-wider shadow-brutal-sm ${BADGE[color]}`}
             >
               {index} · {label}
             </p>

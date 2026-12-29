@@ -8,8 +8,6 @@
   --color-line: var(--line);
   --color-cobalt: var(--cobalt);
   --color-sun: var(--sun);
-  --color-rose: var(--rose);
-  --color-mint: var(--mint);
   --color-paper: var(--paper);
 
   --font-display: var(--font-Space), Arial, sans-serif;
@@ -23,16 +21,14 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* ── Palette: ivory paper, black ink, cobalt + playful accents ── */
+/* ── Palette: white, black, blue, yellow only (soft = pale blue tint) ── */
 :root {
-  --paper: #f4f2e8;
-  --paper-soft: #ebe7d8;
+  --paper: #ffffff;
+  --paper-soft: #edf1ff;
   --ink: #16161d;
   --ink-muted: #4d4d58;
   --cobalt: #2448c9;
   --sun: #ffcd45;
-  --rose: #ff94c8;
-  --mint: #7cdcb4;
 }
 
 /* Semantic roles that components use */

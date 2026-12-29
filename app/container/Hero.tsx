@@ -14,7 +14,7 @@ export default function Hero() {
       <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-16 lg:px-10">
         <div className="flex flex-col gap-8">
           <Reveal intro>
-            <p className="inline-flex -rotate-2 items-center gap-2 rounded-full border-2 border-line bg-mint px-4 py-1.5 text-sm font-medium shadow-brutal-sm">
+            <p className="inline-flex -rotate-2 items-center gap-2 rounded-full border-2 border-line bg-sun px-4 py-1.5 text-sm font-medium shadow-brutal-sm">
               <span aria-hidden="true">👋</span> Hi, I&apos;m {profile.name.split(" ")[0]} - {profile.role}
             </p>
           </Reveal>

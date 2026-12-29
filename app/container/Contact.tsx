@@ -8,7 +8,7 @@ import Mascot from "@/components/characters/Mascot";
 import Floaty from "@/components/characters/Floaty";
 import { PixelHeart, Squiggle } from "@/components/characters/Stickers";
 
-const CHANNEL_COLORS = ["bg-rose", "bg-mint", "bg-sun", "bg-paper"];
+const CHANNEL_COLORS = ["bg-cobalt text-paper", "bg-paper", "bg-cobalt text-paper", "bg-paper"];
 
 export default function Contact() {
   const whatsapp = `https://wa.me/${profile.phone.replace(/\D/g, "")}`;
@@ -40,11 +40,11 @@ export default function Contact() {
               </Reveal>
             </div>
             <div className="relative flex justify-center px-6 lg:justify-end lg:pr-14">
-              <Mascot pose="mail" expression="wink" accessory="cap" head="mint" body="rose" className="w-56 sm:w-64 lg:w-72" />
+              <Mascot pose="mail" expression="wink" accessory="cap" head="paper" body="cobalt" className="w-56 sm:w-64 lg:w-72" />
             </div>
           </div>
           <Floaty className="absolute top-8 right-8 w-14 sm:w-16" rotate={12}>
-            <PixelHeart />
+            <PixelHeart className="text-cobalt" />
           </Floaty>
         </div>
 
