@@ -35,7 +35,7 @@ export default function Highlights() {
             >
               <p className="flex items-baseline gap-1.5 font-display font-semibold tracking-tight">
                 <span className="text-7xl leading-none tabular-nums sm:text-8xl xl:text-7xl">
-                  <CountUp value={h.value} decimals={h.decimals} prefix={h.prefix} />
+                  <CountUp value={h.value} decimals={h.decimals} prefix={h.prefix} suffix={h.suffix} />
                 </span>
                 <span className="text-2xl">{h.unit}</span>
               </p>

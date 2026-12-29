@@ -310,7 +310,7 @@ export const awards = [
 
 export const highlights = [
   { value: 3.94, decimals: 2, unit: "/4.00", label: "GPA", note: "Information Systems, ITS" },
-  { value: 98, unit: "/100", label: "Lighthouse performance", note: "WANIGO company profile" },
-  { value: 1, prefix: "<", unit: "hour", label: "Onboarding time", note: "Per 100 students, was 3–4 hours" },
-  { value: experience.length, unit: "roles", label: "Teams & committees", note: "Web development since 2024" },
+  { value: 2, suffix: "+", unit: "years", label: "Building for the web", note: "Since 2024" },
+  { value: 1, prefix: "<", unit: "hour", label: "To enroll 100 students", note: "Was 3–4 hours before automation" },
+  { value: 9, suffix: "+", unit: "people", label: "Candidates interviewed", note: "For two event committees" },
 ];
