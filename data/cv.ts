@@ -287,12 +287,24 @@ export const awards = [
     org: "PT Bank Central Asia Tbk (BCA)",
   },
   {
+    title: "Grantees - Health Professional Education Quality (HETI ADB)",
+    org: "Institut Teknologi Sepuluh Nopember",
+  },
+  {
     title: "1st Place - SWAg Business Case Competition 2025",
     org: "Universitas Gadjah Mada",
   },
   {
-    title: "Grantees - Health Professional Education Quality (HETI ADB)",
-    org: "Institut Teknologi Sepuluh Nopember",
+    title: "Top 10 Finalist - Bakti Champions Movement",
+    org: "PT Bank Central Asia Tbk (BCA)",
+  },
+  {
+    title: "1st Place - Best Business Idea",
+    org: "Demoday & Expo Kewirausahaan ITS 2026",
+  },
+  {
+    title: "2nd Place - Best Business Pitching HETI SY",
+    org: "Demoday & Expo Kewirausahaan ITS 2026",
   },
 ];
 
