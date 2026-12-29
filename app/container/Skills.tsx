@@ -6,12 +6,16 @@ import Floaty from "@/components/characters/Floaty";
 import { BoltBuddy } from "@/components/characters/Stickers";
 import { skills } from "@/data/cv";
 
-const groups: { label: string; items: string[]; color: string; hover: string }[] = [
-  { label: "Tech Stack", items: skills.stack, color: "bg-sun", hover: "hover:bg-sun" },
-  { label: "Hard Skills", items: skills.hard, color: "bg-rose", hover: "hover:bg-rose" },
-  { label: "Tools", items: skills.tools, color: "bg-mint", hover: "hover:bg-mint" },
-  { label: "Soft Skills", items: skills.soft, color: "bg-sun", hover: "hover:bg-sun" },
-  { label: "Languages", items: skills.languages, color: "bg-rose", hover: "hover:bg-rose" },
+const SUN = { color: "bg-sun", hover: "hover:bg-sun" };
+const COBALT = { color: "bg-cobalt text-paper", hover: "hover:bg-cobalt hover:text-paper" };
+
+// Long lists take half a row, short ones a third, so no card is stretched around empty space.
+const groups = [
+  { label: "Tech Stack", items: skills.stack, span: "lg:col-span-3", ...SUN },
+  { label: "Hard Skills", items: skills.hard, span: "lg:col-span-3", ...COBALT },
+  { label: "Tools", items: skills.tools, span: "lg:col-span-2", ...COBALT },
+  { label: "Soft Skills", items: skills.soft, span: "lg:col-span-2", ...SUN },
+  { label: "Languages", items: skills.languages, span: "sm:col-span-2", ...COBALT },
 ];
 
 export default function Skills() {
@@ -20,7 +24,7 @@ export default function Skills() {
       id="skills"
       index="04"
       label="Skills"
-      color="sun"
+      color="cobalt"
       title="The toolkit behind the work."
       intro="A React and Next.js core, the tooling to ship it reliably, and the people skills to keep a team moving."
       deco={
@@ -29,9 +33,9 @@ export default function Skills() {
         </Floaty>
       }
     >
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-6 lg:gap-8">
         {groups.map((g, i) => (
-          <Reveal key={g.label} delay={(i % 3) * 0.06}>
+          <Reveal key={g.label} delay={(i % 3) * 0.06} className={g.span}>
             <div className="lift h-full overflow-hidden rounded-2xl border-2 border-line bg-paper shadow-brutal">
               <p className={`flex items-center justify-between border-b-2 border-line px-6 py-3 font-mono text-xs font-medium uppercase tracking-wider ${g.color}`}>
                 <span>{g.label}</span>
@@ -41,7 +45,7 @@ export default function Skills() {
                 {g.items.map((item) => (
                   <li
                     key={item}
-                    className={`rounded-full border-2 border-line bg-bg-soft px-3 py-1 text-sm transition-[background-color,rotate] duration-200 hover:-rotate-3 ${g.hover}`}
+                    className={`rounded-full border-2 border-line bg-bg-soft px-3 py-1 text-sm transition-[background-color,color,rotate] duration-200 hover:-rotate-3 ${g.hover}`}
                   >
                     {item}
                   </li>
@@ -50,7 +54,7 @@ export default function Skills() {
             </div>
           </Reveal>
         ))}
-        <Reveal className="min-w-0">
+        <Reveal className="min-w-0 sm:col-span-2 lg:col-span-6">
           <div className="h-full min-w-0 rounded-2xl border-2 border-line bg-paper shadow-brutal">
             <Suspense fallback={<div className="min-h-55 animate-pulse rounded-2xl bg-bg-soft" />}>
               <GithubActivity username="kaka-agastya" />

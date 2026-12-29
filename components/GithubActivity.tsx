@@ -41,16 +41,14 @@ export default async function GithubActivity({ username }: { username: string })
   const total = await getGithubContributions();
 
   return (
-    <div className="flex h-full min-w-0 flex-col justify-between gap-6 p-6">
-      <p className="flex items-center justify-between font-mono text-xs font-medium uppercase tracking-wider">
-        <span className="rounded-full border-2 border-line bg-mint px-2.5 py-0.5">GitHub Activity</span>
-        <span className="text-fg-muted">This year</span>
-      </p>
-
-      <p className="font-display text-5xl font-semibold tracking-tight tabular-nums">
-        {total !== null ? total.toLocaleString("id-ID") : "—"}
-        <span className="mt-2 block font-body text-sm font-normal tracking-normal text-fg-muted">contributions</span>
-      </p>
+    <div className="grid min-w-0 gap-6 p-6 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-center lg:gap-12 lg:p-8">
+      <div>
+        <p className="font-mono text-xs font-medium uppercase tracking-wider">GitHub Activity</p>
+        {total !== null && (
+          <p className="mt-4 font-display text-6xl font-semibold tracking-tight tabular-nums">{total.toLocaleString("en-US")}</p>
+        )}
+        <p className="mt-2 text-sm text-fg-muted">{total !== null ? "contributions in the last 12 months" : "Contributions in the last 12 months"}</p>
+      </div>
 
       <div
         className="no-scrollbar overflow-x-auto"
@@ -62,7 +60,7 @@ export default async function GithubActivity({ username }: { username: string })
         <img
           src={`https://ghchart.rshah.org/2448c9/${username}`}
           alt={`${username}'s GitHub contribution chart`}
-          className="min-w-[600px]"
+          className="w-full min-w-[600px]"
           loading="lazy"
           decoding="async"
         />
