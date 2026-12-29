@@ -103,7 +103,7 @@ export default function LoadingScreen() {
       <div className="absolute inset-x-5 bottom-6 flex items-end justify-between gap-6 sm:inset-x-10 sm:bottom-8 lg:inset-x-16">
         <span className="block overflow-hidden">
           <span data-loader-meta className="block font-mono text-xs uppercase tracking-wider opacity-70">
-            Portfolio — {new Date().getFullYear()}
+            Portfolio
           </span>
         </span>
         <span className="block overflow-hidden">
