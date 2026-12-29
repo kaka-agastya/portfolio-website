@@ -9,8 +9,8 @@ import { GithubIcon } from "@/components/Nav";
 import { profile, projects } from "@/data/cv";
 import { ArrowUpRight } from "lucide-react";
 
-// Each card gets its own accent so the grid feels like a sticker sheet.
-const ACCENTS = ["bg-sun", "bg-rose", "bg-mint", "bg-cobalt", "bg-sun"];
+// Four-step cycle gives a checkerboard in the two-column grid.
+const ACCENTS = ["bg-sun", "bg-cobalt text-paper", "bg-cobalt text-paper", "bg-sun"];
 
 export default function Projects() {
   return (
@@ -18,47 +18,51 @@ export default function Projects() {
       id="projects"
       index="02"
       label="Projects"
-      color="rose"
+      color="cobalt"
       title="Selected work, built end to end."
-      intro="Learning platforms, automation, dashboards and company sites. Each one shipped to production and measured after launch."
+      intro="Learning platforms, automation, dashboards and company sites. Open a card for the details."
       deco={
         <Floaty className="w-24 lg:w-28" rotate={-10}>
           <StarBuddy />
         </Floaty>
       }
     >
-      <div className="grid gap-6 md:grid-cols-2 lg:gap-8">
+      <div className="grid gap-6 has-[[aria-expanded=true]]:items-start md:grid-cols-2 lg:gap-8">
         {projects.map((p, i) => {
           const [lead, ...rest] = p.points;
           return (
             <Reveal key={i} delay={(i % 2) * 0.08}>
               <article className="lift group flex h-full flex-col overflow-hidden rounded-2xl border-2 border-line bg-paper shadow-brutal">
-                <div className={`relative border-b-2 border-line p-4 sm:p-5 ${ACCENTS[i % ACCENTS.length]}`}>
-                  <div className="relative aspect-[16/9] overflow-hidden rounded-xl border-2 border-line bg-bg-soft">
-                    <Image
-                      src={p.image || "/projects/algoritme.svg"}
-                      alt={`${p.name} preview`}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                      loading={i < 2 ? "eager" : "lazy"}
-                      className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.05]"
-                    />
+                <div className={`border-b-2 border-line p-5 sm:px-7 ${ACCENTS[i % ACCENTS.length]}`}>
+                  {p.image && (
+                    <div className="relative mb-5 aspect-[16/9] overflow-hidden rounded-xl border-2 border-line bg-bg-soft">
+                      <Image
+                        src={p.image}
+                        alt={`${p.name} preview`}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        loading={i < 2 ? "eager" : "lazy"}
+                        className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.05]"
+                      />
+                    </div>
+                  )}
+                  <div className="flex items-start justify-between gap-4">
+                    <h3 className="font-display text-2xl font-semibold tracking-tight lg:text-3xl">{p.name}</h3>
+                    <p className="shrink-0 rounded-lg border-2 border-line bg-paper px-2 py-1 font-mono text-[11px] text-line">{p.period}</p>
                   </div>
-                  <span className="absolute top-2 left-2 -rotate-6 rounded-full border-2 border-line bg-paper px-2.5 py-0.5 font-mono text-xs font-medium shadow-brutal-sm">
-                    #{String(i + 1).padStart(2, "0")}
-                  </span>
+                  <p className="mt-2 text-sm">{p.role}</p>
                 </div>
 
                 <div className="flex flex-1 flex-col gap-5 p-5 sm:p-7">
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <h3 className="font-display text-2xl font-semibold tracking-tight lg:text-3xl">{p.name}</h3>
-                      <p className="mt-2 text-sm text-fg-muted">{p.role}</p>
-                    </div>
-                    <p className="shrink-0 rounded-lg border-2 border-line bg-bg-soft px-2 py-1 font-mono text-[11px]">{p.period}</p>
-                  </div>
-
                   <p className="text-sm leading-relaxed text-fg-muted">{lead}</p>
+
+                  <div className="flex flex-wrap gap-2">
+                    {p.tags.map((t) => (
+                      <span key={t} className="rounded-lg border-2 border-line bg-bg-soft px-2.5 py-1 font-mono text-[11px]">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
 
                   {rest.length > 0 && (
                     <Collapsible
@@ -76,20 +80,13 @@ export default function Projects() {
                     </Collapsible>
                   )}
 
-                  <div className="mt-auto flex flex-wrap items-end justify-between gap-4 pt-2">
-                    <div className="flex flex-wrap gap-2">
-                      {p.tags.map((t) => (
-                        <span key={t} className="rounded-lg border-2 border-line bg-bg-soft px-2.5 py-1 font-mono text-[11px]">
-                          {t}
-                        </span>
-                      ))}
-                    </div>
+                  <div className="mt-auto flex">
                     {p.link ? (
                       <a
                         href={p.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 rounded-full border-2 border-line bg-sun px-3.5 py-1.5 text-sm font-medium transition-colors hover:bg-rose"
+                        className="inline-flex items-center gap-1 rounded-full border-2 border-line bg-sun px-3.5 py-1.5 text-sm font-medium transition-colors hover:bg-cobalt hover:text-paper"
                       >
                         View project <ArrowUpRight size={16} />
                         <span className="sr-only">{p.name} (opens in a new tab)</span>
@@ -107,10 +104,10 @@ export default function Projects() {
         })}
 
         <Reveal className={projects.length % 2 === 0 ? "md:col-span-2" : ""}>
-          <div className="relative flex h-full min-h-72 flex-col justify-between gap-10 overflow-hidden rounded-2xl border-2 border-line bg-mint p-6 shadow-brutal sm:p-8">
+          <div className="relative flex h-full min-h-72 flex-col justify-between gap-24 overflow-hidden rounded-2xl border-2 border-line bg-cobalt text-paper p-6 shadow-brutal sm:p-8">
             <p className="font-mono text-xs font-medium uppercase tracking-wider">More work</p>
             <div className="relative z-10 flex flex-col gap-6">
-              <p className="max-w-xs font-display text-3xl font-semibold leading-tight tracking-tight">
+              <p className="max-w-md font-display text-3xl lg:text-4xl font-semibold leading-tight tracking-tight">
                 Experiments and side projects live on GitHub.
               </p>
               <Button href={profile.github} variant="outline" external className="self-start">

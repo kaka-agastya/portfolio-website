@@ -7,7 +7,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/kaka-agastya-herlambang-wahyudi/",
   github: "https://github.com/kaka-agastya",
   summary:
-    "Front Web Developer actively contributing across multiple organizations with hands-on experience in building modern interfaces using React, Next.js, TypeScript, TailwindCSS, and Shadcn UI. Experienced in UI slicing, feature integration, dashboard development, web animations, and collaborative workflows. Passionate about scalable web architecture, performance-driven development, and crafting user-centric web experiences.",
+    "I build web interfaces with React, Next.js and TypeScript, from responsive pages and dashboards to API integration and animation. Right now I lead web development for Calmify Kit, a mental health support platform.",
 };
 
 export const education = [
@@ -160,12 +160,14 @@ export const experience = [
   },
 ];
 
+// image: leave "" to hide the preview. To show one, put the file in public/projects/
+// and set its path here, e.g. "/projects/rextra.png".
 export const projects = [
   {
     name: "Algoritme.id",
     role: "Web Developer",
     period: "Jul 2026 - Present",
-    image: "/projects/algoritme.svg",
+    image: "",
     points: [
       "Developed and maintained Algoritme.id, an interactive learning platform designed to help users study programming and computer science concepts through a structured, easy-to-navigate website.",
       "Built the platform as a central hub where learners can access course materials, track their learning journey, and engage with content tailored to different skill levels.",
@@ -179,7 +181,7 @@ export const projects = [
     name: "Rextra",
     role: "Frontend Developer",
     period: "Nov 2025 - Mar 2026",
-    image: "/projects/rextra.svg",
+    image: "",
     points: [
       "Led a robust CI/CD pipeline using GitHub Actions and Docker, automating the build and deployment process to ensure consistent production environments and reduce manual release errors.",
       "Architected the initial frontend repository, establishing coding standards and folder structures that serve as the scalable foundation for the entire web dashboard project.",
@@ -193,7 +195,7 @@ export const projects = [
     name: "Rifnity",
     role: "Moodle-based OSN Tryout Platform with Automated Registration",
     period: "Mar 2026 - Present",
-    image: "/projects/rifnity.svg",
+    image: "",
     points: [
       "Built a Moodle-based tryout platform for SD–SMA students preparing for OSN (National Science Olympiad), supporting course segmentation by school level (SD, SMP, SMA) so students can access relevant tryout materials in one place.",
       "Integrated student registration with Google Sheets via a custom Google Apps Script, automating the entire onboarding flow from account creation using Moodle's REST API, course enrollment based on school level, to sending personalized HTML login credentials via email.",
@@ -205,9 +207,9 @@ export const projects = [
   },
   {
     name: "SiFinance",
-    role: "Website Developer - AI-Powered Personal Finance App (UX Design Course Project)",
+    role: "Website Developer - AI-Powered Personal Finance App",
     period: "Mar - June 2026",
-    image: "/projects/sifinance.svg",
+    image: "",
     org: "Institut Teknologi Sepuluh Nopember (ITS)",
     points: [
       "Contributed to SiFinance, a personal finance management app prototype for individuals and families to track transactions, set budgets, and monitor cash flow, featuring AI-powered transaction logging alongside manual logging, a financial dashboard, and budget management tools.",
@@ -221,7 +223,7 @@ export const projects = [
     name: "WANIGO",
     role: "Frontend Developer - Digital Waste Bank Company Profile",
     period: "May - June 2026",
-    image: "/projects/wanigo.svg",
+    image: "",
     org: "Institut Teknologi Sepuluh Nopember (ITS)",
     points: [
       "Built WANIGO, a digital waste bank platform based in Surabaya, Indonesia, connecting residents, community waste banks, recycling industries, and local government into one integrated digital ecosystem to support circular economy initiatives at the grassroots level.",
@@ -295,8 +297,8 @@ export const awards = [
 ];
 
 export const highlights = [
-  { value: 3.94, decimals: 2, label: "GPA", note: "Information Systems, ITS" },
-  { value: 98, label: "Lighthouse performance", note: "WANIGO company profile" },
-  { value: 1, prefix: "<", suffix: "h", label: "Onboarding per 100 students", note: "Down from 3–4 hours with Rifnity automation" },
-  { value: experience.length, label: "Teams & committees", note: "Frontend roles since 2024" },
+  { value: 3.94, decimals: 2, unit: "/4.00", label: "GPA", note: "Information Systems, ITS" },
+  { value: 98, unit: "/100", label: "Lighthouse performance", note: "WANIGO company profile" },
+  { value: 1, prefix: "<", unit: "hour", label: "Onboarding time", note: "Per 100 students, was 3–4 hours" },
+  { value: experience.length, unit: "roles", label: "Teams & committees", note: "Web development since 2024" },
 ];
